@@ -144,6 +144,10 @@ export default function App() {
           Reach out — I respond fast.
         </p>
         <div className="flex flex-col gap-4">
+                    <a href={profile.resume} download
+             className="border border-gray-600 text-gray-300 px-6 py-3 font-bold hover:border-orange-500 hover:text-orange-500 transition">
+            Download Resume
+          </a>
           {profile.contact.map((item) => (
             <a key={item.label} href={item.link} target="_blank" rel="noreferrer"
                className="flex justify-between items-center border-b border-gray-800 pb-4 hover:border-orange-500 transition group">

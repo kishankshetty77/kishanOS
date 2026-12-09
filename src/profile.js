@@ -1,6 +1,7 @@
 export const profile = {
   name: "Kishan K Shetty",
   headline: "GOOGLE STUDENT AMBASSADOR · AI/ML ENGINEER",
+  resume: "/Kishan_K_Shetty_Resume.pdf",
   intro:
     "CSE student at Rathinam Institute of Technology, Bangalore. Building AI-powered products that solve real problems — from Bangalore to the world.",
 
