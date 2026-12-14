@@ -1,5 +1,7 @@
 export const profile = {
   name: "Kishan K Shetty",
+    firstName: "Kishan",
+  tagline: ["I build AI things", "that matter."],
   headline: "GOOGLE STUDENT AMBASSADOR · AI/ML ENGINEER",
   resume: "/Kishan_K_Shetty_Resume.pdf",
   intro:

@@ -1,7 +1,9 @@
 import AskKishan from "./AskKishan"
-import { profile } from "./profile"
+import { getProfile } from "./profiles"
 
 export default function App() {
+    const slug = new URLSearchParams(window.location.search).get("p")
+  const profile = getProfile(slug)
   return (
     <div className="bg-black min-h-screen text-white font-mono">
 
@@ -20,9 +22,9 @@ export default function App() {
       <section className="flex flex-col justify-center items-start px-8 md:px-24 py-32">
         <p className="text-orange-500 text-sm tracking-widest mb-4">{profile.headline}</p>
         <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6">
-          Hi, I'm <span className="text-orange-500">Kishan</span>.<br />
-          I build AI things<br />
-          that matter.
+                  Hi, I'm <span className="text-orange-500">{profile.firstName}</span>.<br />
+        {profile.tagline[0]}<br />
+        {profile.tagline[1]}
         </h1>
         <p className="text-gray-400 text-lg max-w-xl mb-10">{profile.intro}</p>
         <div className="flex gap-4">
@@ -34,6 +36,12 @@ export default function App() {
              className="border border-orange-500 text-orange-500 px-6 py-3 font-bold hover:bg-orange-500 hover:text-black transition">
             Contact Me
           </a>
+                    {profile.resume && (
+            <a href={profile.resume} download
+               className="border border-gray-600 text-gray-300 px-6 py-3 font-bold hover:border-orange-500 hover:text-orange-500 transition">
+              Download Resume
+            </a>
+          )}
         </div>
       </section>
 
@@ -165,7 +173,7 @@ export default function App() {
         </p>
       </footer>
 
-      <AskKishan />
+            <AskKishan slug={slug} name={profile.firstName} />
     </div>
   )
 }
