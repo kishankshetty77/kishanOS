@@ -1,9 +1,9 @@
 import { useState } from "react"
 
-export default function AskKishan() {
+export default function AskKishan({ slug, name = "Kishan" }) {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState([
-    { role: "assistant", content: "Hi! I'm Kishan's AI. Ask me about his skills or projects." },
+    { role: "assistant", content: `Hi! I'm ${name}'s AI. Ask me about their skills or projects.` },
   ])
   const [input, setInput] = useState("")
   const [loading, setLoading] = useState(false)
@@ -18,10 +18,14 @@ export default function AskKishan() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next }),
+                body: JSON.stringify({ messages: next, profile: slug }),
       })
-      const data = await res.json()
-      if (!res.ok || !data.reply) throw new Error(data.error || "No reply")
+            const text = await res.text()
+      let data = {}
+      try { data = JSON.parse(text) } catch {}
+      if (!res.ok || !data.reply) {
+        throw new Error(`Status ${res.status}: ${data.error || text.slice(0, 150) || "empty response"}`)
+      }
       setMessages([...next, { role: "assistant", content: data.reply }])
     } catch (err) {
       setMessages([...next, { role: "assistant", content: "Debug: " + err.message }])
